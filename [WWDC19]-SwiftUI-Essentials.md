@@ -165,9 +165,171 @@ modifier 를 순서대로 연결해서 명시적으로 순서를 알려주고 �
 ![MXiEkFh](https://user-images.githubusercontent.com/83414134/205555647-fd3d63c8-e71c-4415-836e-adb4ab66277a.png)
 
 ## 🥑 Building custom Views
+![8eXmPdy](https://user-images.githubusercontent.com/83414134/205556114-efa4042b-314a-45b8-8c93-8b482d1da9a4.jpg)
+이제 진짜 아보카도 토스트 주문앱을 만들면서 예제를 보자.
 
+![AKGQz9h](https://user-images.githubusercontent.com/83414134/205556133-23f95688-91ad-4835-bd7e-a2476db6932a.jpg)
+우선 OrderHistory 라는 구조체를 View 를 채택해서 만들었다.
+previousOrders 라는 배열도 만들었다.
 
+View 에는 view 를 반환하는 body 라는 연산 프로퍼티가 있다.
+body 는 body 안에 선언된 View 들을 하나의 View 로 묶어서 반환한다.
+(지금 이 OrderHistory 에서는 previousOrders 를 List 형태로 만들어서 반환하고 있다.)
 
+### 🍞 SwiftUI 에서 View 란 무엇인가?
+SwiftUI 가 어떻게 Custom View 를 만드는지 부터 다시 이야기 해보자.
+View 구조체가 View 프로토콜을 채택한다.
+
+![Jaf6VYA](https://user-images.githubusercontent.com/83414134/205556182-8667fdb6-e334-421a-b8c8-72aa3bcbd85b.png)
+UIKit 이나 AppKit 을 썻었다면,
+View 를 클래스로 만들고, Super Class 를 상속하는 걸로 만드는 것에 익숙할 것이다.
+
+UIView 는 alpha 값을 가지고 있고,
+backgroundColor 도 프로퍼티로 가지고 있다.
+
+그럼 SwiftUI 는 무엇이 다른가?
+
+![h2V4qPi](https://user-images.githubusercontent.com/83414134/205556225-10884ceb-6709-4d2e-913e-0f5a6f4a9f87.png)
+이런 방식이다.
+개별적인 뷰에 상속되는 대신
+modifier 에서 각각 뷰 계층 구조에 걸쳐 분산된다는 것을 알 수 있다.
+
+각각의 수정자는 고유한 뷰를 만든다.
+이를 통해 뷰의 무게를 줄이고, 고유한 목적에 맞게 스토리지를 최적화 할 수 있다.
+그리고 상속처럼 모든 View 가 공동 탬플릿을 제공할 필요가 없고, View 라는 프로토콜을 채택 하기만 하면 된다는 것이다.
+
+![WMmP4om](https://user-images.githubusercontent.com/83414134/205556265-e58388c2-5e41-42d9-b334-e6a54d68580a.png)
+채택하는 View 프로토콜의 역할은 '나는 UI 요소다' 라고 정의를 하는 것이다.
+
+### 🍞 View 의 재귀?
+![RdpoLrT](https://user-images.githubusercontent.com/83414134/205556299-d493ca31-7ec8-496a-9e49-33a01b9de571.png)
+
+View 프로토콜의 내부 구현을 살펴 보자.
+그런데 보다보면 View 프로토콜이 View 를 리턴하고 그러니 재귀가 아닌가? 하는 생각이 든다.
+
+![boaKZ6o](https://user-images.githubusercontent.com/83414134/205556318-a2f7cc4a-86de-4199-8107-e366e025d19f.png)
+![2IFUQgR](https://user-images.githubusercontent.com/83414134/205556341-25c416b8-f8cd-47b4-a5cb-55ebc70716d3.png)
+이런 식으로 계속 되는데...
+재귀가 계속 일어나지 않도록 View 를 채택하고 있는 타입들의 내부 구현이
+
+```Swift
+extension Text : View {
+    public typealias Body = Never
+}
+```
+이런 식으로 Body 를 Never 로 채택하고 있어서, 계속적인 재귀가 일어나지 않는다.
+
+![jPP6Ylc](https://user-images.githubusercontent.com/83414134/205556450-18ef2bbe-6f27-4170-a6d0-99b19259693f.png)
+이런 기본적인 요소들을 모두 View 를 채택학 있다.
+> 이것에 대해서 좀 더 자세한 내용을 보려면 Building swiftUI Custom View WWDC 를 시청하라고 한다.
+
+View 는 모델에 변화가 있을 때 마다 업데이트 되도록 되어 있다.
+그리고 뷰가 바뀔 때 마다 적절한 기본 애니메이션 을 넣어주기 까지 한다.
+
+![GEJAgzO](https://user-images.githubusercontent.com/83414134/205556483-fffa486d-cd8d-49ef-a4de-424357490200.jpg)
+
+### 🍞 View 와 modifier 를 적절하게 사용하기
+
+소금과 후추를 추가하는 코드를 작성해보자.
+먼저 소금부터!
+
+![9716zLz](https://user-images.githubusercontent.com/83414134/205556510-11a1a55f-b549-407d-8cff-18aabeeaa2db.jpg)
+if 문 과 같은 제어 흐름을 사용하면 뷰가 스택에 포함되어야 하는 시기을 알 수 있다.
+선언적인 코드에서 if 문을 사용하는건 너무 너무 자연스럽다.
+
+예시를 하나 보자.
+
+![09OHPHq](https://user-images.githubusercontent.com/83414134/205556544-06617133-956d-463a-902d-4c014e59f8c6.jpg)
+flipped 라는 속성을 가진 뷰가 있고
+그 속성에 따라 앱 아아콘이 어떻게 될지 넣어 주었다.
+
+그런데 이런 방식은 좋지 않다.
+
+이렇게 코드를 작성하면 자연스럽게 돌아가는 애니메이션이 아니라, 이상한 cross fade 애니메이션이 나타난다.
+다른 두 종류의 뷰를 전환시킨다고 인식하기 때문이다.
+
+![Kx7K0l0](https://user-images.githubusercontent.com/83414134/205556575-3138eae3-9953-4b0d-abf8-ec953c2d4b7e.jpg)
+이렇게 쓰는게 적절하다.
+한개의 뷰에서 modifier 를 바꿔주는 형태로 말이다.
+
+이렇게 하면 하나의 뷰에서 modifer 를 바꾸는 것으로 인식해서 자동으로 회전하는 아주 자연스러운 애니메이션이 들아가게 된다.
+
+다시 만들던 아보카도 앱으로 돌아가 보자.
+
+### 🍞 코드 분리
+![SnTl6E2](https://user-images.githubusercontent.com/83414134/205556619-9d71e26a-16cb-42f1-968b-37d7ca970dbb.jpg)
+이제 코드가 조금 길어지고 있다.
+
+분리를 해보자.
+
+![5Omc6sF](https://user-images.githubusercontent.com/83414134/205556647-da274d56-6d7e-42ff-ae85-83ae18ecfeb4.png)
+OrderCell 을 만들고
+우리는 이미 이 코드가 존재하니 그냥 코드를 OrderCell 로 옮기기만 하면 된다.
+
+![xu6JKnu](https://user-images.githubusercontent.com/83414134/205556653-5039818c-0cd2-4838-8c8e-d0a7ec5ee799.png)
+분리를 하고 order 프로퍼티를 추가하기만 했다.
+애플은 이제 구성하는 것과 성능 최적화 사이에서 고민할 필요가 없다고 한다.
+이제 고추 토핑을 추가해 보자.
+
+![2aitI24](https://user-images.githubusercontent.com/83414134/205556668-6706aa25-c5ff-437a-86d3-dd5bfdc6b0d2.jpg)
+우선은 이렇게 할 것을 생각할 것이다.
+그런데...
+
+![j34IAM9](https://user-images.githubusercontent.com/83414134/205556681-ee0827c6-a36e-4df8-b2d1-06f626bab0e1.jpg)
+위와 같은 방법이 더 좋다.
+
+List 와 마찬가지로 ForEach 는 ViewBuilider 를 사용한다.
+
+둘이 다른점 이라고 한다면 List 는 자체적인 시각 효과를 추가한다는 것이다.
+(Divider 를 사이에 추가한다거나 하는 것 같이!)
+
+이렇게 코드를 바꾸면 뭐가 좋냐?
+만약에 새로운 토핑을 추가하게 된다고 하더라도, 더 추가할 코드가 없다.
+
+![3Nr3SvD](https://user-images.githubusercontent.com/83414134/205557375-69de8b88-7ebf-4e55-94ad-47303f28e1d0.jpg)
+
+이렇게 계란을 세번째 아이콘으로 추가 했는데...
+어떠한 코드도 더 작성하지 않아도 된다
+
+## 🥑 Composing Controls
+### 🍞 VStack -> Form
+
+![5Q8emCu](https://user-images.githubusercontent.com/83414134/205557489-f9867866-0ecd-427e-8877-9d73fce22858.jpg)
+왼쪽의 뷰를 보면 나쁘지는 않은데 뭔가 어색하다.
+오른쪽 뷰가 여태껏 봐왔던 스타일이다.
+
+![dfxbw4b](https://user-images.githubusercontent.com/83414134/205557507-3ef9de07-c84e-43f2-a8de-fd7a542328fa.jpg)
+SiwftUI 에서는 오른쪽 같은 경우를 Form 으로 만들 수 있다.
+표준적인 양식을 제공하는 셈이다.
+
+오른쪽에 코드를 왼쪽에 처럼 변경하기 위해서 해야 할 것은
+
+![7A5lIpd](https://user-images.githubusercontent.com/83414134/205557526-56df2cd3-8986-478d-a0ef-0ca5de063c1a.jpg)
+
+![bBMs3rl](https://user-images.githubusercontent.com/83414134/205557531-aecbfc0e-8026-4450-b707-9f64714e3670.png)
+그저 VStack 을 Form 으로 변경하는 것 뿐!
+easy!!
+
+### 🍞 Button 의 label
+버튼 부분을 조금 자세히 보자.
+
+![ltLWciB](https://user-images.githubusercontent.com/83414134/205557591-7c2bd1d5-57d6-4468-85f1-b447a9839d9e.png)
+버튼에는 label 을 넣을 수 있는데, label 은 View 를 반환하는 형태로 되어 있다.
+그러니 View 를 반환하는 그 어떤 것도 올 수 있다!
+
+![cagkw3D](https://user-images.githubusercontent.com/83414134/205557629-4de55fc9-e76c-4cbe-a779-88157102a6cd.png)
+Text 든
+
+![1EmyXun](https://user-images.githubusercontent.com/83414134/205557643-a7104939-0d01-4ae6-b819-317da7e9cf17.png)
+Image 든
+
+![yO6ymKy](https://user-images.githubusercontent.com/83414134/205557650-385223c5-70f3-4091-a0d4-4cc34f6d578f.png)
+VStack 이든 모두 넣을 수 있다.
+
+![oD7Fwr9](https://user-images.githubusercontent.com/83414134/205557664-a649a8c3-3b60-4578-8b61-c029acceabed.jpg)
+
+이렇게 엄청 다양한 종류의 버튼을 모두 ```Button``` 을 사용해서 만들 수 있다.
+물론 버튼에도 modifier 를 추가해서 더 다양한 수정도 가능하다.
 
 
 
