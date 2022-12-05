@@ -331,7 +331,120 @@ VStack 이든 모두 넣을 수 있다.
 이렇게 엄청 다양한 종류의 버튼을 모두 ```Button``` 을 사용해서 만들 수 있다.
 물론 버튼에도 modifier 를 추가해서 더 다양한 수정도 가능하다.
 
+### 🍞 적응 제어, 다양한 플렛폼 활용
+![KsOCl8D](https://user-images.githubusercontent.com/83414134/205557877-7681033f-588e-439b-ba6f-ce0c33d53e69.png)
 
+**적응 제어**
+* 비주얼이 아닌 목적을 선언
+* 기본적인 기능보다 똑똑하다
+* 재사용 가능성이 높다
+* 강렬한 커스터 마이즈 기능
 
+![behq0L2](https://user-images.githubusercontent.com/83414134/205557999-6fef1a04-279b-4d91-815f-4fd2b2307375.jpg)
+우리가 워치에도 살짝 구현을 해보자.
+
+```Toggle``` 은 플렛폼에 관계없이 작동한다.
+
+버튼과 다른 점은 Bool 값을 바인딩 한다는 것이다.
+**(대부분의 primitive 타입이 지원하고 잇다.)**
+
+![qK1db7s](https://user-images.githubusercontent.com/83414134/205558057-f0ca9cb5-996a-4186-8325-160df259b151.png)
+Toggle은 VoiceOver 기능도 완벽하게 지원하고 있다.
+저런 식으로 읽어준다.
+
+![oUnYE9N](https://user-images.githubusercontent.com/83414134/205558075-b7001f11-76c9-4674-9aa7-56ba77a70340.png)
+물론 우리가 Text 가 아니라 이미지를 넣거나 그랬을 때는 accessibility를 지정해 줄 수 도 있다.
+
+> 더 자세한 내용은 Accessibility in SwiftUI WWDC 를 보면 된다고 한다.
+이번엔 macOS 에 Toggle 을 적용해 보자.
+
+![lwLvNcB](https://user-images.githubusercontent.com/83414134/205558234-bdeeaf61-08d2-4b19-b8c4-14f132b6a64e.jpg)
+Toggle 이 아니라 macOS 에 맞게 picker 를 사용할 것이다.
+
+![bsMJF68](https://user-images.githubusercontent.com/83414134/205558253-bffd99a0-381a-4b88-b9da-58093045133a.jpg)
+
+![vsbFwjU](https://user-images.githubusercontent.com/83414134/205558271-082d7b20-1c02-4957-9799-7352cd5af89f.jpg)
+Picker 도 List 처럼 바인딩 할 값을 받을 수 있고, 그것에 대한 tag를 설정할 수 있다.
+다양한 picker 스타일이 있는데, 여기서는 radio Group 을 선택했다.
+
+![2QjEW7P](https://user-images.githubusercontent.com/83414134/205558297-cf570266-54a5-488e-95a7-d493f607dfb7.png)
+
+![DI34ffX](https://user-images.githubusercontent.com/83414134/205558311-9bfe92b7-133e-4813-822b-cd0163dbd06e.jpg)
+이런식으로 많이 만드는 것도 가능은 하다. 하지만
+
+![lXVLBOj](https://user-images.githubusercontent.com/83414134/205558333-d8fa98b7-f0c2-4845-8b70-829e2f2ec2c9.jpg)
+ForEach 를 활용하면 이렇게 더 간단하게 만들 수 있다.
+SwiftUI 다양한 플렛폼에서 지원되는 frame work다!
+
+![BZ6S9ID](https://user-images.githubusercontent.com/83414134/205558383-8fd7e625-ad00-40f9-a8f3-b302a8126811.png)
+mac 에서 우클릭하면 나오는 contextMenu 부분을 보자.
+잘보니 Toggle 같기도 하고 Button 같기도 한게 익숙하다.
+그래서 실제로도 Toggle 과 Button 을 사용해서 구현할 수 있다.
+
+Form 을 다시한번 보자.
+
+![YJ558oz](https://user-images.githubusercontent.com/83414134/205558409-8b053048-1bc0-4311-ac9c-dc41fb0b339e.jpg)
+전체적으로 이렇게 색깔을 지정할 수도 있다.
+
+![ff0V70F](https://user-images.githubusercontent.com/83414134/205558436-e469ad21-57e1-432a-a166-8b1d45ee6f11.jpg)
+특정 조건에서 버튼의 작동을 막을 수도 있고
+
+![KnMEv5b](https://user-images.githubusercontent.com/83414134/205558453-65185420-64b1-4522-94dc-b6a18314010e.jpg)
+네트워크에 연결이 안되어 있으면 이 모든 것을 못하게 할 수도 있다.
+
+![dw7JPfJ](https://user-images.githubusercontent.com/83414134/205558475-8e2367ac-e8e2-422b-b7bf-2c35e3f477e0.jpg)
+물론 이렇게 더 깔끔하게 짜는 것을 더 선호한다.
+
+### 🍞 Environment
+![WtovFTd](https://user-images.githubusercontent.com/83414134/205558508-67fdd2f5-b440-473a-a180-bc172c4551dd.png)
+
+![Yw0K848](https://user-images.githubusercontent.com/83414134/205558515-4045677c-22fd-4feb-ae0e-9f9bd8fd28ff.png)
+Environment 에는 많은 사항이 포함되어 있다.
+
+![cGh7SLS](https://user-images.githubusercontent.com/83414134/205558540-e95ab926-f08a-469a-ae3f-0dc8e9068efc.png)
+모든 뷰는 상위 뷰로 부터 enviornment를 받는다.
+
+![SDJpdxT](https://user-images.githubusercontent.com/83414134/205558575-fc1ce985-5ee0-494e-9a7c-d3f3218e5551.png)
+여기 레이아웃 디렉션을 상위 뷰로부터 받는 것이 environment를 받고 있다고 표현할 수 있다.
+
+![0KaGH3r](https://user-images.githubusercontent.com/83414134/205558596-6f19ddc1-0a17-4407-ad48-6c1266f8cfcc.jpg)
+environment는 우리가 다양한 환경을 만드는 것을 아주 잘 도와준다.
+일단 우리 앱의 으로 아보카도 토스트에 정확하 계란의 위치를 정하는 뷰를 만들어 보자.
+
+![C8SdYKv](https://user-images.githubusercontent.com/83414134/205558776-453f3612-ebf9-4ab4-975e-680c63b24e2e.jpg)
+일단 Egg 이미지를 드레그 할 수 있게 gesture화 포시션을 만들었다.
+
+![Bc9h1VV](https://user-images.githubusercontent.com/83414134/205558793-437eecbe-d63c-431d-982f-72c63e3bf9f1.jpg)
+근데 주문을 받다보면 egg 가 부족하거나 그런 이유 때문에 disable 해야 할 때가 있다.
+우리가 gesture 를 사용하고 있기 때문에 이건 전역적으로 잘 된다.
+
+![aCRC2ex](https://user-images.githubusercontent.com/83414134/205558808-a5342932-2ae9-44ff-85ab-6c4671ffd13c.jpg)
+그런데 계란이 떨어졌다는 것이 전역적으로 알려야 하는 정보라면 environment 에서 관리 할 수 도 있다.
+disable 됐을 때는 이미지의 채도 자체를 줄여 주어서 지금 디스에이블 상태라는 것을 알게 하기 까지 하는 덤이다.
+
+값이 업데이트 되면 뷰가 다시 그려지기 때문에, 업데이트의 문제는 걱정하지 않아도 된다.
+
+## Navigation your app
+
+![sdgnDLZ](https://user-images.githubusercontent.com/83414134/205558890-80ca7ebc-5dca-4619-ae7b-588a2782a7ca.jpg)
+이 앱을 잘 만들었는데 일반적인 Navigation style 이 아니라는 문제가 있다.
+
+화면이동을 해보자.
+
+### 🍞 NavigationView
+![wGIFddW](https://user-images.githubusercontent.com/83414134/205558909-0b9af3a7-f482-4938-a2bd-04f6b34ad007.jpg)
+일단 NavigationView 로 OrderForm 을 감쌀 수 있다.
+.navigationBarTitle 을 사용해서 title 을 꾸밀 수도 있다.
+
+EggLocationPicker 라는 항목을 탭하면 화면이 계란 위치 선택하는 뷰로 이동하는 것을 구현 해보자.
+
+![cmTnnzu](https://user-images.githubusercontent.com/83414134/205558932-5a5899b8-5002-4810-8873-097de95fd078.png)
+NavigationButton 을 저렇게 추가하면 된다.
+
+![6PUrisg](https://user-images.githubusercontent.com/83414134/205558970-7bbd68fc-cfde-4898-9d01-0fb59b0c1155.jpg)
+이동된 뷰에서는 자동으로 backButton 이 생기고
+Baritem 을 추가하면 reset을 만들 수도 있다.
+
+### 🍞 TapView
 
 
