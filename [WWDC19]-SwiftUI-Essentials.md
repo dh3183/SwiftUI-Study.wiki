@@ -446,5 +446,22 @@ NavigationButton 을 저렇게 추가하면 된다.
 Baritem 을 추가하면 reset을 만들 수도 있다.
 
 ### 🍞 TapView
+![dPnIk7l](https://user-images.githubusercontent.com/83414134/205559103-96911203-12f5-4490-a50c-8bcd58f4655d.jpg)
+Order List 는 완전히 다른 개념이니
+TapView 로 표현하자.
+
+![Q4ysyAM](https://user-images.githubusercontent.com/83414134/205559116-b284b6e2-c719-4bba-9c60-3881b687f7d0.jpg)
+이렇게 넣고 각 뷰에 따라 tabItemLabel 을 설정해 줄 수 있다.
+
+![su9LMNg](https://user-images.githubusercontent.com/83414134/205559132-5a768706-c2b5-4709-b0d6-ba9729bc1f3f.jpg)
+![jIuVU9s](https://user-images.githubusercontent.com/83414134/205559143-8d6081d7-98f2-4ceb-b1f9-7ec500fbfc4e.jpg)
+이거 아이폰에서는 이런 형태가 좋은데
+아이패드나 맥북에서는 화면이 크니 스플릿뷰로 보여주게 된다.
+물론 세부 정보는 조금 설정을 해주어야 한다.
+
+중요한 포인트는 모두 같은 Navigation 이라는 것을 공유 하고 있다는 것이다.
+
+
+
 
 
